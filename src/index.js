@@ -8,7 +8,8 @@ class App extends React.Component {
             pokemons: [],
             egg: "蛋蛋老师",
         };
-    
+    }
+
     componentDidMount() {
         console.log("组件已挂载");
 
@@ -41,5 +42,5 @@ class App extends React.Component {
             </div>
         );
     }
-
+}
 root.render(<App />);
