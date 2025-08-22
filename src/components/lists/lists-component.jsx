@@ -8,11 +8,14 @@ class Lists extends React.Component {
         return (
             <ul>
                 {
-                    pokemonLists.map(
-                        pokemon =>
-                            (<li key={pokemon.url}>{pokemon.name}</li>)
-                    )
-                }
+                    pokemonLists.map((pokemon, index) => {
+                        return (
+                            <div key={pokemon.url}>
+                                <li>{pokemon.name}</li>
+                                <img src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${index + 1}.png`} />
+                            </div>
+                        );
+                    })}
             </ul>
         );
     }
