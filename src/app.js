@@ -5,7 +5,7 @@ class App extends React.Component {
         super();
         this.state = {
             pokemons: [],
-            egg: "蛋蛋老师",
+            searching: "",
         };
     }
 
@@ -32,7 +32,16 @@ class App extends React.Component {
         return (
             <div>
                 <h1>宝可梦</h1>
-                <input type="search" onChange={ event => {console.log(event) }}/>
+                <input type="search" onChange={ event => {
+                    this.setState(
+                        () => {
+                            return { searching: event.target.value };
+                        },
+                        () => {
+                            console.log(this.state.searching);
+                        }
+                    );
+                }}/>
                 <ul>
                     {
                         this.state.pokemons.map( pokemon => ( <li key={ pokemon.url }>{ pokemon.name }</li>))
