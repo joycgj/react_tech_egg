@@ -5,6 +5,10 @@ class Lists extends React.Component {
         // const { pokemonLists } = this.props; 就是从 this.props 对象里，取出同名属性 pokemonLists，并存到一个同名变量里。
         // 相当于写成 const pokemonLists = this.props.pokemonLists;
         const { pokemonLists } = this.props;
+        const imgCSS = {
+            border: "1px solid darkorange",
+            borderRadius: "10px",
+        }
         return (
             <ul>
                 {
@@ -12,7 +16,10 @@ class Lists extends React.Component {
                         return (
                             <div key={pokemon.url}>
                                 <li>{pokemon.name}</li>
-                                <img src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${index + 1}.png`} />
+                                <img 
+                                    src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.id}.png`} 
+                                    style={imgCSS} 
+                                />
                             </div>
                         );
                     })}
