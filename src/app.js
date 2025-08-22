@@ -15,6 +15,9 @@ class App extends React.Component {
         fetch("https://pokeapi.co/api/v2/pokemon")
             .then(res => res.json())
             .then(json => {
+                json.results.map((result, index) => {
+                    result.id = index + 1;
+                });
                 this.setState(
                     () => {
                         return { 
@@ -23,7 +26,7 @@ class App extends React.Component {
                         };
                     },
                     () => {
-                        // console.log( this.state );
+                        console.log( this.state );
                     }
                 );
             });
