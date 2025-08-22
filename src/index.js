@@ -1,7 +1,8 @@
 const root = ReactDOM.createRoot(document.getElementById('root'))
 class App extends React.Component {
     constructor() {
-        console.log("构造函数")
+        console.log("构造函数");
+
         super();
         this.state = {
             pokemons: [],
@@ -9,7 +10,8 @@ class App extends React.Component {
         };
     
     componentDidMount() {
-        console.log("组件已挂载")
+        console.log("组件已挂载");
+
         fetch("https://pokeapi.co/api/v2/pokemon")
             .then(res => res.json())
             .then(json => {
@@ -22,9 +24,11 @@ class App extends React.Component {
                     }
                 );
             });
+    }        
     
     render() {
-        console.log("渲染")
+        console.log("渲染");
+
         return (
             <div>
                 <h1>宝可梦</h1>
