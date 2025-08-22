@@ -10,7 +10,7 @@ class Lists extends React.Component {
             borderRadius: "10px",
         }
         return (
-            <ul>
+            <ul className="ul-container">
                 {
                     pokemonLists.map((pokemon, index) => {
                         return (
