@@ -3,7 +3,11 @@
 https://www.bilibili.com/video/BV1be411w7iF/?share_source=copy_web&vd_source=59203eaa2a5b43acef991f52c90c9743
 
 
-# this.state.pokemons.map( pokemon => ( <li key={pokemon}>{pokemon}</li>)) 不用箭头函数，用传统函数怎么写
+# 不用箭头函数，用传统函数怎么写
+
+```
+this.state.pokemons.map( pokemon => ( <li key={pokemon}>{pokemon}</li>)) 
+```
 
 好问题 👍
 我们把箭头函数写法改成传统函数（function）就行。
@@ -71,11 +75,16 @@ this.state.pokemons.map(function(pokemon, index) {
 构造 -> 渲染 -> 组件挂载 -> 再次渲染
 
 react.development.js:199 Warning: Each child in a list should have a unique "key" prop.
+
 报错的原因是因为初始数组是由字符串组成的：["皮卡丘","杰尼龟","小火龙"]，而不是由对象组成的，根本就获取不到对应的值，根本就没有pokemon.url属性值。只需要在开始的时候把数组设置为空。
 
 # 在html中调用类方法的时候，要加上this
 
-# const { pokemonLists } = this.props; 中的 pokemonLists 为什么要加花括号呢
+#  pokemonLists 为什么要加花括号呢
+
+```
+const { pokemonLists } = this.props;
+```
 
 好问题 👍
 你问的这行代码：
