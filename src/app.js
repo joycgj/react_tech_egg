@@ -1,3 +1,24 @@
+const App = () => {
+    const [pokemons, setPokemons] = React.useState([]);
+    const [filteredPokemons, setFilteredPokemons] = React.useState([]);
+
+    const onChangeHandler = event => {
+        const comparedPokemon = pokemons.filter( pokemon => {
+            return pokemon.name.includes(event.target.value);
+        });
+        setFilteredPokemons(comparedPokemon);
+    }
+
+    return (
+        <div>
+            <h1>宝可梦</h1>
+            <Input onChangeHandler={onChangeHandler} />
+            <Lists pokemonLists={filteredPokemons} />
+        </div>
+    );
+}
+
+/*
 class App extends React.Component {
     constructor() {
         console.log("构造函数");
@@ -58,3 +79,4 @@ class App extends React.Component {
         );
     }
 }
+*/
