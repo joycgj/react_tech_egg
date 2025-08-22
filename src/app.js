@@ -50,7 +50,7 @@ class App extends React.Component {
             <div>
                 <h1>宝可梦</h1>
                 <input type="search" onChange={ this.onChangeHandler }/>
-                <Lists />
+                <Lists pokemonLists={this.state.filteredPokemons} />
             </div>
         );
     }
