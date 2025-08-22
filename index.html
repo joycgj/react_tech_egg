@@ -18,7 +18,8 @@
             constructor() {
                 super();
                 this.state = {
-                    pokemons: ["皮卡丘","杰尼龟","小火龙"]
+                    pokemons: ["皮卡丘","杰尼龟","小火龙"],
+                    egg: "蛋蛋老师",
                 };
             }
 
@@ -26,11 +27,15 @@
                 fetch("https://pokeapi.co/api/v2/pokemon")
                     .then(res => res.json())
                     .then(json => {
-                        this.setState({ 
-                            pokemons: json.results,
-                        });
-                        console.log(this.state);
-                    })
+                        this.setState(
+                            () => {
+                                return { pokemons: json.results };
+                            },
+                            () => {
+                                console.log( this.state );
+                            }
+                        );
+                    });
             }
 
             render() {
