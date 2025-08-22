@@ -32,7 +32,7 @@ class App extends React.Component {
         return (
             <div>
                 <h1>宝可梦</h1>
-                <input type="search" />
+                <input type="search" onChange={ event => {console.log(event) }}/>
                 <ul>
                     {
                         this.state.pokemons.map( pokemon => ( <li key={ pokemon.url }>{ pokemon.name }</li>))
