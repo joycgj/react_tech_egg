@@ -26,22 +26,24 @@ class App extends React.Component {
             });
     }        
     
+    onChangeHandler = event => {
+        this.setState(
+            () => {
+                return { searching: event.target.value };
+            },
+            () => {
+                console.log(this.state.searching);
+            }
+        );
+    }
+
     render() {
         console.log("渲染");
 
         return (
             <div>
                 <h1>宝可梦</h1>
-                <input type="search" onChange={ event => {
-                    this.setState(
-                        () => {
-                            return { searching: event.target.value };
-                        },
-                        () => {
-                            console.log(this.state.searching);
-                        }
-                    );
-                }}/>
+                <input type="search" onChange={ this.onChangeHandler }/>
                 <ul>
                     {
                         this.state.pokemons.map( pokemon => ( <li key={ pokemon.url }>{ pokemon.name }</li>))
