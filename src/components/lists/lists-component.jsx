@@ -1,10 +1,9 @@
-const Lists = (props) => {
-    const { pokemonLists } = props;
+const Lists = ({ pokemonLists }) => {
     const imgCSS = {
         border: "1px solid darkorange",
         borderRadius: "10px",
     }
-    
+
     return (
         <ul className="ul-container">
             {
