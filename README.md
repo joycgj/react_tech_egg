@@ -65,3 +65,11 @@ this.state.pokemons.map(function(pokemon, index) {
 ✅ 所以，**箭头函数是简化写法**，传统函数写法完全等价，只是写得更啰嗦。
 
 要不要我帮你再对比一下 **箭头函数和普通函数在 React 里的 this 绑定区别**？
+
+# React 生命周期
+
+构造 -> 渲染 -> 组件挂载 -> 再次渲染
+
+react.development.js:199 Warning: Each child in a list should have a unique "key" prop.
+报错的原因是因为初始数组是由字符串组成的：["皮卡丘","杰尼龟","小火龙"]，而不是由对象组成的，根本就获取不到对应的值，根本就没有pokemon.url属性值。只需要在开始的时候把数组设置为空。
+

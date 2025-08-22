@@ -16,14 +16,18 @@
 
         class App extends React.Component {
             constructor() {
+                console.log("构造函数");
+
                 super();
                 this.state = {
-                    pokemons: ["皮卡丘","杰尼龟","小火龙"],
+                    pokemons: [],
                     egg: "蛋蛋老师",
                 };
             }
 
             componentDidMount() {
+                console.log("组件已挂载");
+
                 fetch("https://pokeapi.co/api/v2/pokemon")
                     .then(res => res.json())
                     .then(json => {
@@ -39,13 +43,15 @@
             }
 
             render() {
+                console.log("渲染");
+
                 return (
                     <div>
                         <h1>宝可梦</h1>
                         <input type="search" />
                         <ul>
                             {
-                                this.state.pokemons.map( pokemon => ( <li>{ pokemon.name }</li>))
+                                this.state.pokemons.map( pokemon => ( <li key={ pokemon.url }>{ pokemon.name }</li>))
                             }
                         </ul>
                     </div>
