@@ -2,17 +2,19 @@ const App = () => {
     const [pokemons, setPokemons] = React.useState([]);
     const [filteredPokemons, setFilteredPokemons] = React.useState([]);
 
-    console.log("Fetch前");
-    fetch("https://pokeapi.co/api/v2/pokemon")
-        .then(res => res.json())
-        .then(json => {
-            json.results.map((result, index) => {
-                result.id = index + 1;
+    React.useEffect(() => {
+        console.log("Fetch前");
+        fetch("https://pokeapi.co/api/v2/pokemon")
+            .then(res => res.json())
+            .then(json => {
+                json.results.map((result, index) => {
+                    result.id = index + 1;
+                });
+                setPokemons(json.results);
+                setFilteredPokemons(json.results);
             });
-            setPokemons(json.results);
-            setFilteredPokemons(json.results);
-        });
-    console.log("Fetch后");
+        console.log("Fetch后");
+    }, []);
 
     const onChangeHandler = event => {
         const comparedPokemon = pokemons.filter( pokemon => {
