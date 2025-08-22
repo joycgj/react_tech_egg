@@ -50,11 +50,7 @@ class App extends React.Component {
             <div>
                 <h1>宝可梦</h1>
                 <input type="search" onChange={ this.onChangeHandler }/>
-                <ul>
-                    {
-                        this.state.filteredPokemons.map( pokemon => ( <li key={ pokemon.url }>{ pokemon.name }</li>))
-                    }
-                </ul>
+                <Lists />
             </div>
         );
     }
